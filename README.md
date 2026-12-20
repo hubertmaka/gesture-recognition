@@ -1,106 +1,57 @@
-# Recognition of Hand Gestures in Video Sequences Using Machine Learning Methods
+# Hand Gesture Recognition in Video
 
-## **Recognition of Hand Gestures in Video Sequences Using Machine Learning Methods**
-**Engineering Project**
+My engineering thesis at AGH University of Krakow: two deep learning models that recognise
+27 gesture classes from short video clips, trained on the [Jester](https://www.qualcomm.com/developer/software/jester-dataset) dataset.
 
----
+**Stack:** Python · TensorFlow / Keras 2.18 · Keras Tuner · OpenCV · pandas
 
-## **Opis Projektu**
-Projekt "Rozpoznawanie Gestów Ręki W Sekwencjach Wideo Za Pomocą Metod Uczenia Maszynowego" ma na celu rozpoznawanie gestów dłoni w sekwencjach wideo przy użyciu metod uczenia maszynowego. Projekt został zrealizowany w języku Python z wykorzystaniem bibliotek TensorFlow, Keras, Pandas oraz Matplotlib, bazując na zbiorze danych Jester.
+> 🇵🇱 Praca inżynierska: rozpoznawanie gestów ręki w sekwencjach wideo za pomocą metod uczenia maszynowego.
 
----
+## Results
 
-## **Project Description**
-The project "Recognition of Hand Gestures in Video Sequences Using Machine Learning Methods" aims to recognize hand gestures in video sequences using machine learning techniques. The project is developed in Python utilizing TensorFlow, Keras, Pandas, and Matplotlib libraries, based on the Jester dataset.
+| Model | Idea | Validation accuracy |
+|---|---|---:|
+| **3D CNN + LSTM** | Learns motion directly from stacked frames | about 0.89 |
+| MobileNetV3-Large + LSTM | Image features per frame, then a sequence model | about 0.80 |
 
----
+Accuracy is read from the training curves below.
 
-## **Spis Treści / Table of Contents**
-1. [Wymagania / Requirements](#wymagania--requirements)
-2. [Instalacja / Installation](#instalacja--installation)
-3. [Użycie / Usage](#u%C5%BCycie--usage)
-4. [Zależności / Dependencies](#zale%C5%BCno%C5%9Bci--dependencies)
-5. [Zbiór Danych / Dataset](#zbior-danych--dataset)
-6. [Autor / Author](#autor--author)
+**3D CNN + LSTM, training curves** (labels in Polish)
 
----
+![Accuracy and loss of the 3D CNN model](3DCNN/results/training_plots-3dcnn.png)
 
-## **Wymagania / Requirements**
-- Python 3.7+
-- TensorFlow
-- Keras
-- Pandas
-- Matplotlib
-- Jupyter Notebook (opcjonalnie)
+**3D CNN + LSTM, normalised confusion matrix on the test set**
 
----
+![Confusion matrix of the 3D CNN model](3DCNN/results/conf_mat_BEST_norm_test.png)
 
-## **Instalacja / Installation**
+Most classes reach 0.82 to 0.97. The hardest pair is turning the hand clockwise and counterclockwise (0.75 and 0.73),
+which the model confuses with each other. Plots for the other model are in [`MobileNetLSTM/results/`](MobileNetLSTM/results/).
 
-### **Polska / Polish**
-1. **Sklonuj repozytorium:**
-    ```bash
-    git clone https://github.com/hubertmaka/gesture-recognition.git
-    ```
-2. **Przejdź do katalogu projektu:**
-    ```bash
-    cd gesture-recognition
-    ```
-3. **Stwórz i aktywuj środowisko wirtualne (opcjonalnie):**
-    ```bash
-    python -m venv .venv
-    source .venv/bin/activate  # Na Windows: .venv\Scripts\activate
-    ```
-4. **Zainstaluj wymagane biblioteki:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+## Repository layout
 
-### **English**
-1. **Clone the repository:**
-    ```bash
-    git clone https://github.com/hubertmaka/gesture-recognition.git
-    ```
-2. **Navigate to the project directory:**
-    ```bash
-    cd recognition-hand-gestures
-    ```
-3. **Create and activate a virtual environment (optional):**
-    ```bash
-    python -m venv .venv
-    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-    ```
-4. **Install the required libraries:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+| Path | Contents |
+|---|---|
+| [`3DCNN/`](3DCNN/) | Training script and results of the 3D CNN + LSTM model |
+| [`MobileNetLSTM/`](MobileNetLSTM/) | Training script and results of the MobileNetV3 + LSTM model |
+| [`app/`](app/) | Webcam app for live recognition |
+| [`utils/`](utils/) | Dataset preparation and recording your own samples |
 
----
+## Setup
 
-## **Zależności / Dependencies**
+```bash
+git clone https://github.com/hubertmaka/gesture-recognition.git
+cd gesture-recognition
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-### **Polska / Polish**
-- **TensorFlow**: Biblioteka do uczenia maszynowego.
-- **Keras**: API wysokiego poziomu dla TensorFlow.
-- **Pandas**: Analiza i manipulacja danymi.
-- **Matplotlib**: Wizualizacja danych.
+## Good to know
 
-### **English**
-- **TensorFlow**: Machine learning library.
-- **Keras**: High-level API for TensorFlow.
-- **Pandas**: Data analysis and manipulation.
-- **Matplotlib**: Data visualization.
+- Trained weights are not in the repository, so the webcam app needs a model you train first.
+- The Jester videos must be downloaded separately. Only the annotations are included.
+- The training scripts contain absolute paths from my training machine. Change them before running.
 
----
+## License
 
-## **Zbiór Danych / Dataset**
-
-### **Polska / Polish**
-Projekt wykorzystuje zbiór danych [Jester](https://www.qualcomm.com/developer/software/jester-dataset), który zawiera tysiące sekwencji wideo przedstawiających różne gesty dłoni.
-
-### **English**
-The project uses the [Jester](https://www.qualcomm.com/developer/software/jester-dataset) dataset, which contains thousands of video sequences depicting various hand gestures.
-
----
-
-
+GPL-3.0, see [LICENSE](LICENSE).
